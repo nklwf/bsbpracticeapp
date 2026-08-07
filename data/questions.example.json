@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "questions": [
+    {
+      "id": "civil_demo_001",
+      "subject": "civil",
+      "topic": "Demonstration",
+      "subtopic": null,
+      "source": "Interface demonstration",
+      "year": null,
+      "question_number": 1,
+      "question": "This is a demonstration record. Which option is marked as correct in this example?",
+      "options": {
+        "A": "Option A",
+        "B": "Option B",
+        "C": "Option C",
+        "D": "Option D"
+      },
+      "correct_answer": "B",
+      "explanation": "This record tests the interface only and is not legal study material.",
+      "source_file": "questions.example.json",
+      "source_page": null,
+      "review_status": "verified",
+      "notes": "Do not import this record into the production bank."
+    }
+  ]
+}
+

@@ -1,0 +1,50 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Streamlit secrets (configuration remains tracked)
+.streamlit/secrets.toml
+
+# Local databases and transient SQLite files
+data/progress.db
+data/progress.db-shm
+data/progress.db-wal
+*.sqlite
+*.sqlite3
+
+# Original exam/source documents
+*.pdf
+*.doc
+*.docx
+
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+~$*
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local extraction/conversion workspaces
+.uwe_converted/
+.uwe_*/
+
+# Generated extraction records (the app uses data/questions.json)
+data/imports/

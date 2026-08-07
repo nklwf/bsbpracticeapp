@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.bsb-practice/schemas/question-bank.schema.json",
+  "title": "BSB litigation question bank",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "questions"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "questions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/question" }
+    }
+  },
+  "$defs": {
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "subject", "topic", "source", "question",
+        "options", "correct_answer", "explanation", "source_file", "review_status"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+        "subject": { "enum": ["civil", "criminal"] },
+        "topic": { "type": "string", "minLength": 1 },
+        "subtopic": { "type": ["string", "null"] },
+        "source": { "type": "string", "minLength": 1 },
+        "year": { "type": ["string", "null"] },
+        "question_number": { "type": ["integer", "null"], "minimum": 1 },
+        "question": { "type": "string", "minLength": 1 },
+        "options": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["A", "B", "C", "D"],
+          "properties": {
+            "A": { "type": "string", "minLength": 1 },
+            "B": { "type": "string", "minLength": 1 },
+            "C": { "type": "string", "minLength": 1 },
+            "D": { "type": "string", "minLength": 1 }
+          }
+        },
+        "correct_answer": { "enum": ["A", "B", "C", "D"] },
+        "explanation": { "type": ["string", "null"] },
+        "source_file": { "type": "string", "minLength": 1 },
+        "source_page": { "type": ["integer", "null"], "minimum": 1 },
+        "source_page_end": { "type": ["integer", "null"], "minimum": 1 },
+        "review_status": { "enum": ["unreviewed", "reviewed", "verified"] },
+        "notes": { "type": ["string", "null"] }
+      }
+    }
+  }
+}
